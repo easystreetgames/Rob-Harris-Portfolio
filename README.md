@@ -17,6 +17,7 @@ Game developer and engineering leader since 1988, from NES cartridges to AI agen
 * [ESG Script Reference](React%20Script%20Reference/README.md): objects, anims, tutorials, and samples
 * [Sample Scripts](Sample%20Scripts)
 * [Demo menu](http://worldflyingclub.com/esg/2025/)
+* [Easy Street Games](https://easystreetgames.com/): more demos
 
 ## Articles
 
