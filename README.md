@@ -16,7 +16,6 @@ Game developer and engineering leader since 1988, from NES cartridges to AI agen
 
 * [ESG Script Reference](React%20Script%20Reference/README.md): objects, anims, tutorials, and samples
 * [Sample Scripts](Sample%20Scripts)
-* [Game Kit](ttw/game-kit.md): a Unity kit for music-synced games built on ESG
 * [Demo menu](http://worldflyingclub.com/esg/2025/)
 
 ## Articles
