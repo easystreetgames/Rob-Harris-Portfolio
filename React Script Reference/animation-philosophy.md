@@ -4,11 +4,22 @@ This document explains the foundational concepts behind the ESG animation system
 
 ## Table of Contents
 
-1. [The Foundation: Anim Base Class](#the-foundation-anim-base-class)
-2. [The Core Building Blocks](#the-core-building-blocks)
-3. [The Alchemy Principle](#the-alchemy-principle)
-4. [Essential Combination Patterns](#essential-combination-patterns)
-5. [When You Actually Need a New Anim](#when-you-actually-need-a-new-anim)
+1. [The Mental Model: Time, Not Instructions](#the-mental-model-time-not-instructions)
+2. [The Foundation: Anim Base Class](#the-foundation-anim-base-class)
+3. [The Core Building Blocks](#the-core-building-blocks)
+4. [The Alchemy Principle](#the-alchemy-principle)
+5. [Essential Combination Patterns](#essential-combination-patterns)
+6. [When You Actually Need a New Anim](#when-you-actually-need-a-new-anim)
+
+## The Mental Model: Time, Not Instructions
+
+An ESG script describes a scene that plays out over time. It is not a procedure that runs line by line. If you come from conventional code, these are the shifts to make:
+
+- **Objects contain anims.** An object is a container, and its anims are its behaviors. Many anims on one object can run at the same time.
+- **Things happen over time.** An anim has a duration, a `wait` before it starts, and it can repeat (`reset`, or `inf` on anims that support it). A value change is something that plays out, not an assignment that happens instantly.
+- **Order comes from events, not line position.** Anims and objects run side by side. To sequence them, use `in`/`out` events, `block`, `wait`, or `make` when an anim finishes. Don't rely on the order of the lines.
+- **Chain instead of branching.** Where conventional code uses `if`, loops and function calls, ESG uses an anim finishing (or a `compare`) to fire an event or `make` the next thing. Behavior that switches between modes lives in [States](#8-states---behavior-switching).
+- **Objects can wait dormant.** Something can be created and do nothing until an event wakes it.
 
 ## The Foundation: Anim Base Class
 
@@ -67,44 +78,48 @@ Any script can be a [prototype](./prototypes.md):
 - `local` flag: per-object behavior trees
 - Powers [behavior trees](./state-machines.md#behavior-tree-construct)
 
-### 6. if - Simplified Conditional
-[if](./util-anims.md#if--compare) provides simpler syntax:
-- Single test string: `test='varName=value'`
-- Actions: `true`/`false` for state changes or prototype creation
-- Use with [reset](./reset.md) for continuous monitoring
-
-### 7. make - Prototype Spawning Over Time
+### 6. make - Prototype Spawning Over Time
 [make](./core-anims.md#make) creates objects repeatedly:
 - `script`: prototype ID or inline definition
 - `count`: number of instances to create
 - `interval`: delay between instances for particle trails/spawners
 - Different from `make` property: this spawns over time
 
-### 8. move - Velocity-Based Movement
+### 7. move - Velocity-Based Movement
 [move](./core-anims.md#move) provides continuous motion:
 - `vx`/`vy`: velocity in pixels per second
 - `velocity/v`: forward velocity based on rotation
 - `duration/dur`: how long to move
 - Use `inf` or [reset](./reset.md) for continuous movement
 
-### 9. States - Behavior Switching
+### 8. States - Behavior Switching
 [State objects](./state-machines.md) enable [state machines](./state-machines.md#state-machine-construct):
 - Defer anims to parent object
 - Only one active at a time
-- Change via `state` property or compare/if results
+- Change via `state` property or compare results
 
-### 10. Layout & Positioning
+### 9. Layout & Positioning
 Specialized positioning tools:
 - [anchor](./core-anims.md#anchor): Canvas-relative positioning
 - [arrange](./util-anims.md#arrange): Auto-layout children
 - [dovetail](./util-anims.md#dovetail): Align to other objects
 
-### 11. Special Purpose Anims
+### 11. Physics - Realistic Simulation
+[Physics anims](./physics-anims.md) provide Box2D-based physics:
+- [physics](./physics-anims.md#physics): World setup with gravity and simulation stepping
+- [body](./physics-anims.md#body): Rigid bodies with mass, friction, restitution
+- [force](./physics-anims.md#force): Continuous force application
+- [impulse](./physics-anims.md#impulse): Instant velocity changes and explosions
+- [spring](./physics-anims.md#spring): Elastic connections with frequency/damping
+- [joint](./physics-anims.md#joint): Rigid constraints (revolute, distance, rope, prismatic, weld)
+- [contact](./physics-anims.md#contact): Collision event handling
+
+### 12. Special Purpose Anims
 See category documentation for full details:
-- [Core Anims](./core-anims.md): `rotate`, `hover`, `lerppath`, `atlas`, `load`, `destroy`
-- [Utility Anims](./util-anims.md): `add`, `mult`, `local`, `fetch`, `filter`, `audio`, `call`
-- [Extra Anims](./extra-anims.md): `separate`, `pixelate`, `fence`, `deck`, `browse`, `cookie`
-- [LLM Anims](./llm-anims.md): `prompt`, `rag`, `embedding`
+- [Core Anims](./core-anims.md): `rotate`, `hover`, `lerppath`, `atlas`, `load`, `destroy`, `graph`
+- [Utility Anims](./util-anims.md): `add`, `mult`, `inc`, `local`, `filter`, `copy`, `audio`, `call`, `child`, `key`, `line`, `log`, `pool`, `preload`, `range`, `report`, `switch`, `timeline`
+- [Extra Anims](./extra-anims.md): `array`, `assert`, `browse`, `collide`, `collision`, `cookie`, `deck`, `dictionary`, `diff`, `download`, `fence`, `flip`, `follow`, `format`, `gradient`, `jumble`, `keyboard`, `keyedit`, `ladder`, `lint`, `look`, `mesh`, `particle`, `pixel`, `pixelate`, `remove`, `save`, `scroll`, `select`, `separate`, `spline`, `swap`, `top`
+- [LLM Anims](./llm-anims.md): `prompt`, `rag`, `embedding`, `test`, `validate`
 
 ## The Alchemy Principle
 
@@ -124,7 +139,8 @@ Instead of creating 100 specialized anims, combine these building blocks:
 - **dovetail + inf**: Dynamic alignment during animations
 - **lerppath + bezier**: Complex curved motion
 - **separate + proto**: Text explosion effects
-- **call + update**: Bridge to TypeScript for custom physics
+- **physics + body + force/impulse/spring/joint**: Realistic physics simulations
+- **contact + in events**: Physics-driven collision reactions
 
 For practical examples, see [animation-recipes.md](./animation-recipes.md).
 
@@ -143,13 +159,12 @@ For practical examples, see [animation-recipes.md](./animation-recipes.md).
 - [pixelate](./extra-anims.md#pixelate) + `proto` = Image explosion effects
 
 ### Interactivity
-- [hover](./core-anims.md#hover) + `in`/`out` events + States = Button behaviors
+- [hover](./util-anims.md#hover) + `in`/`out` events + States = Button behaviors
 - `hover` + `once` + `make` = Click to spawn
 - [compare](./compare-anim.md) + `local` + `repeat` = Per-object reactivity
 
 ### State Machines
 - States + `compare` + `repeat` = [Behavior trees](./state-machines.md#behavior-tree-construct)
-- States + `if` + `reset` = Continuous condition monitoring
 - `update` + `state=stateName` = Manual state changes
 - `compare` true/false = Automatic state transitions
 
@@ -171,9 +186,17 @@ For practical examples, see [animation-recipes.md](./animation-recipes.md).
 - `set` local.objId.var = Set other object's local var
 - See [prefixes.md](./prefixes.md) for variable notation
 
+### Physics Simulations
+- [physics](./physics-anims.md#physics) + [body](./physics-anims.md#body) = Realistic rigid body simulation
+- `body` + [force](./physics-anims.md#force) + `reset` = Continuous force application
+- `body` + [impulse](./physics-anims.md#impulse) = Explosions and instant velocity changes
+- `body` + [spring](./physics-anims.md#spring) = Elastic connections and soft constraints
+- `body` + [joint](./physics-anims.md#joint) = Mechanical constraints (hinges, ropes, etc.)
+- [contact](./physics-anims.md#contact) + `in` events = Collision reactions
+
 ### Complex Behaviors
 - `compare` + `repeat` + `true/false` = Reactive behaviors
-- [call](./util-anims.md#call) + custom function = Physics, pathfinding, AI
+- [call](./util-anims.md#call) + custom function = Pathfinding, AI logic
 - `update` + `call` + `reset` = Frame-by-frame custom logic
 - States + nested `compare` = Hierarchical behavior trees
 
@@ -187,7 +210,7 @@ Before creating a new anim, ask yourself:
 - Easing, repetition, oscillation? → Yes
 - Paths and curves? → Use [lerppath](./core-anims.md#lerppath)
 
-### 2. Can I use compare or if?
+### 2. Can I use compare?
 - Conditional logic? → Yes
 - State transitions? → Yes
 - Continuous monitoring? → Yes (with `repeat`)
@@ -233,7 +256,7 @@ Before creating a new anim, ask yourself:
 - Relative: [dovetail](./util-anims.md#dovetail)
 
 **Logic:**
-- Conditions: [compare](./compare-anim.md), [if](./util-anims.md#if--compare)
+- Conditions: [compare](./compare-anim.md)
 - Variables: [set](./core-anims.md#set), [add](./util-anims.md#add), [mult](./util-anims.md#mult)
 - Properties: [update](./core-anims.md#update), [fetch](./core-anims.md#fetch)
 - States: [State objects](./state-machines.md)
@@ -245,18 +268,26 @@ Before creating a new anim, ask yourself:
 - Images: [pixelate](./extra-anims.md#pixelate)
 
 **Interaction:**
-- Mouse: [hover](./core-anims.md#hover)
+- Mouse: [hover](./util-anims.md#hover)
 - Events: `in`/`out` properties
 - Custom: [call](./util-anims.md#call)
 
+**Physics:**
+- World: [physics](./physics-anims.md#physics)
+- Bodies: [body](./physics-anims.md#body)
+- Forces: [force](./physics-anims.md#force), [impulse](./physics-anims.md#impulse)
+- Connections: [spring](./physics-anims.md#spring), [joint](./physics-anims.md#joint)
+- Collisions: [contact](./physics-anims.md#contact)
+
 **Assets:**
 - Scripts: [load](./core-anims.md#load)
-- Sprites: [atlas](./core-anims.md#atlas)
+- Sprites: [atlas](./util-anims.md#atlas)
 - Audio: [audio](./util-anims.md#audio)
 
 ## Related Documentation
 
 - [Animation Recipes](./animation-recipes.md) - Practical combination patterns
+- [Responsive Recipes](./responsive-recipes.md) - Text wrapping, container fit, and canvas-percentage sizing
 - [Prototypes](./prototypes.md) - Object creation and reusability
 - [State Machines](./state-machines.md) - Behavior switching
 - [Reset Property](./reset.md) - Infinite loops and continuous behaviors
@@ -266,3 +297,4 @@ Before creating a new anim, ask yourself:
 - [Utility Anims](./util-anims.md) - Logic and data manipulation
 - [Extra Anims](./extra-anims.md) - Specialized operations
 - [LLM Anims](./llm-anims.md) - AI integration
+- [Physics Anims](./physics-anims.md) - Realistic physics simulation

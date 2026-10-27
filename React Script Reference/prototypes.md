@@ -32,6 +32,10 @@ Proto(count=5 "Oval(move(dy=~100<300 des))")
 
 ```
 
+### Redefining a Prototype
+
+Defining a prototype under an id that's already in use (e.g. loading two scripts that both `Define` an id named `hello`) logs a console warning, since the second definition silently replaces the first everywhere it's referenced. Prefix the id with `_` (e.g. `_hello`) to redefine intentionally without the warning.
+
 ### Randomness
 
 When using random notation, it is important to understand that the random value is resolved when a script is parsed.  Prototypes work well with randomness because the prototype definition retains the random notation, which is not resolved until the prototype definition is parsed to make one or more copies.  Each copy will have unique random values.
@@ -62,6 +66,35 @@ $hello*3(y=-100 color=red)
 Overriding properties can be confusing because the scripting language uses enclosed properties in different ways, depending on the object or anim.  
 
 For example, the Proto command has a count property and a script property which are used to specify the prototype definition and how many copies to make.  When using the $ notation, the prototype id is specified after the $ and the * nottion is used for the count.  That allows the enclosed properties to be applied to each prototype copy.
+
+### Auto-Generated IDs (`id=IDX`)
+
+Passing the literal placeholder `IDX` as a prototype copy's `id` auto-generates an unused id instead of reusing the prototype definition's own id. Without this, every copy would share the same id, which breaks anything that looks a copy up by id (e.g. `?id()`, `destroy(target=...)`).
+
+```script
+// each click spawns a platform with its own unique id, instead of all
+// copies fighting over the id "plat" from the prototype definition
+Text(id=butPlat "PLATFORM"
+  make(click=butPlat "?world($plat(id=IDX))" reset)
+)
+```
+
+See `ballrun-*.txt` and `balloon-wave.txt` under `public/scripts/` for more examples.
+
+### Prototype Variables (`p_`)
+
+A prototype can read `$p_...` global variables. Set them with brackets when you make each copy, so one definition makes many different copies.
+
+```script
+Def(
+  Text(id=label x=$p_x y=$p_y text=$p_text)
+)
+
+make("label[x=-100 y=0 text=Left]")
+$label("[x=100 y=0 text=Right]")
+```
+
+See [Prototype Variables](./proto-variables.md) for all forms, syntax rules, and the variables that anims set.
 
 ## Prototype Syntax
 

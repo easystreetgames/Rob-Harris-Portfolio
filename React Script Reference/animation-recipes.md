@@ -193,7 +193,7 @@ _( lerp(scale=2.0 x=400 y=300 d=800 ease='in-out') )
 ## UI & Interaction Recipes
 
 ### Button Press Effect
-**Combination**: [hover](./core-anims.md#hover) + [lerp](./core-anims.md#lerp--tween) scale with events
+**Combination**: [hover](./util-anims.md#hover) + [lerp](./core-anims.md#lerp--tween) scale with events
 
 See [state-machines.md](./state-machines.md) for state management patterns.
 
@@ -213,7 +213,7 @@ Rect(w=120 h=40
 ```
 
 ### Tooltip on Hover
-**Combination**: [hover](./core-anims.md#hover) + [make](./core-anims.md#make) property + [lerp](./core-anims.md#lerp--tween) alpha
+**Combination**: [hover](./util-anims.md#hover) + [make](./core-anims.md#make) property + [lerp](./core-anims.md#lerp--tween) alpha
 
 ```javascript
 Rect(w=100 h=30
@@ -231,7 +231,7 @@ Rect(w=100 h=30
 ```
 
 ### Highlight on Hover
-**Combination**: [hover](./core-anims.md#hover) + [lerp](./core-anims.md#lerp--tween) color/alpha
+**Combination**: [hover](./util-anims.md#hover) + [lerp](./core-anims.md#lerp--tween) color/alpha
 
 ```javascript
 Rect(color='#333'
@@ -248,7 +248,7 @@ Rect(color='#333'
 ```
 
 ### Drag & Drop Pattern
-**Combination**: [update](./core-anims.md#update) + [call](./util-anims.md#call) with mouse position tracking
+**Combination**: [update](./core-anims.md#update) + [call](./util-anims.md#call) with mouse position tracking, using `obj.setVar`/`obj.getVar` — see [vars.md](./vars.md) for the local-variable API
 
 ```javascript
 // Register drag handlers
@@ -544,3 +544,4 @@ Circle(color='#0ff'
 - [Core Anims](./core-anims.md) - lerp, move, rotate, etc.
 - [Utility Anims](./util-anims.md) - if, add, call, etc.
 - [Extra Anims](./extra-anims.md) - separate, pixelate, etc.
+- [Responsive Recipes](./responsive-recipes.md) - Text wrapping, container fit, and canvas-percentage sizing

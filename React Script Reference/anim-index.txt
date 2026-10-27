@@ -1,0 +1,151 @@
+# ESG anim/object index, generated from ref/src/data by npm run check:esg-ref. Do not edit.
+# Line: id (aliases) category: param|alias|alias, ... — summary. Grep for a name or a param.
+# Full descriptions and examples: ref/src/data/anims/<id>.json, ref/src/data/objects/<id>.json.
+
+base (every anim): first|^, in|inEvent, click|button, wait, block|b, set, fetch, out|outEvent, make|mk, destroy|des|'|', reset|<, each, removeSelf|remove|rem, state
+common (every object): id|name, x, y, width|w, height|h, alpha|a, color|c, visible|vis, rotation|angle|rot, scale, scalex|sx, scaley|sy, strokeWidth|strokew|strokeW|sw, strokeColor|stroke, draggable|drag, ignoreMouse|ignore, anchor, state, local, resume, strokeDash|dash
+
+## anims (114)
+add (inc) core: key|text|k, value|v, string|str, prefix|pre, time|t, csvKey|csv, tsvKey|tsv, local — Adds values to global or local variables.
+amplitude audio: song|songId|id, threshold|thresh|t, sensitivity|sens — Pre-computes amplitude peak events from audio analysis.
+anchor core: anchor|to|position|pos|text, offsetX|offx|dx, offsetY|offy|dy, widthPct|wpct|pw, heightPct|hpct|ph, visible|vis, sizeVar|size — Anchors objects to specific positions on the canvas edges or corners.
+anim (listen) core: - — The base class for all anims.
+animated (gif, webp) core: src|source, format — Plays GIF or WebP animation frames on an ImageObject, with the format auto-detected from the file extension if not specified.
+arrange core: direction|dir|orientation|layout|text, gap|spacing|distance|padding, centered|center, ordered|order, lerp|tween, fit|stretch, duration|dur, infinity|inf|infinite — Arranges child objects within a container in horizontal or vertical layouts.
+array core: rows|r|height, cols|c|columns|width, spacingX|spaceX|sx|gapX, spacingY|spaceY|sy|gapY, spacing|space|gap, proto|prototype|p|template — Creates a grid of objects arranged in rows and columns inside an EmptyObject container.
+assert core: property=value pairs, report, result — Assertion testing for object properties.
+atlas core: csv|atlas|key|text — Loads a CSV atlas file and cuts an ImageObject's source into separate frame images that are stored in the image pool for later use.
+audio core: path|file|src|text, loop, mute|muteKey — Plays audio files with control over looping and muting.
+beat audio: song|songId|id, sensitivity|sens — Analyzes audio and pre-computes beat events using an energy-based beat detection algorithm.
+body physics: mass|m, friction|fric, restitution|bounce|rest, drag|frictionAir, fixed|static, vx|velocityX, vy|velocityY, angularVelocity|angVel, sensor, box|rect — Makes a GameObject a physics body with mass, friction, and restitution.
+browse core: path|url, target|t, features, text|txt|msg|content, heading|head, close, clear|clr — Opens a URL in a new browser window or tab.
+call core: function|func|fn|text, parameters|params|args — Calls registered TypeScript functions from scripts.
+changes audio: song|songId|id, sensitivity|sens — Pre-analyzes the entire song for structural changes (intro, section changes, ending) using spectral centroid and energy analysis.
+child core: target|t|text — Makes the current object a child of a target object, establishing a parent-child relationship.
+collide core: groupId|group|g, hitGroup|hits|hit, boundsWidth|bw, boundsHeight|bh, boundsx|offx|bx, boundsy|offy|by — Registers an object with the collision detection system.
+collision core: groupId|group|g — Central collision detection manager that continuously checks objects registered via the collide anim.
+colorpick core: value|color|default — Automatically listens for a click on its own object.
+compare core: key|key1|k, key2|match, const|constant, operator|text, type, numeric|num|number, trueValue|true|yes|then, falseValue|false|no|else, target|t, local, repeat|rep|inf|infinity|infinite, literal|lit — Performs conditional comparisons between two variables and responds based on the result.
+contact physics: onStart|onCollisionStart|beginContact, onEnd|onCollisionEnd|endContact, storeOther|keyOut|var — Handles collision events for physics bodies.
+cookie core: session, key=value pairs — Stores values using browser localStorage (persistent across sessions) or sessionStorage (current session only).
+decide llm: text, ask, choices, levels, response|res, provider, model, port — Asks a decision model one question about a piece of text: yes/no, pick one of several labels, or a score on a scale.
+deck core: numCards|cards, startingIndex|start, cardBack|back — Card deck operations for creating, shuffling, and managing playing cards.
+destroy core: target|t|text, allChildren|all|children, parent, anim|id — Destroys a target object or removes all children from a container.
+detect audio: song|songId|id, type|detectionType|kind, event|eventName|emit, timeline|timelineFile|file — Retrieves precomputed audio detection events (from amplitude, beat, tempo, etc.) and emits them at the correct times during playback.
+dictionary core: word|w, true|found|yes, false|notfound|no, target|t, array|arr|grid, min|minCross|minimum — Looks up words in a dictionary and executes actions based on whether the word exists.
+diff core: keyIn|key, keyIn2|key2, keyOut — Compares two strings and finds differences between them.
+dom core: target|t, text, html, class, key=value pairs — Manipulates a DOM element on the current page via CSS selector.
+dovetail core: target|t, anchor|to|position|pos|text, gap|spacing|distance|offset, infinity|inf|infinite, duration|dur — Aligns objects so their edges almost touch, creating precise positioning relationships relative to another object.
+download core: text, keyIn|key, csvKey|csv, tsvKey|tsv — Downloads data as files to the user's computer.
+drop core: event|evt, emit, accept|type|filter, variable|var|key — Listens for file drop events on the canvas.
+extract core: text|t|list|content, range|r|count|limit, key|k|variable|var, index|i|idx|indexvar — Scrolls through a newline-separated list of text, extracting a fixed-size window of lines into a variable.
+fence core: target|t|text, inside, bounce, wrap, block, clamp, outside — Creates boundary detection and collision handling for moving objects.
+fetch core: target|t, key|keyIn|text|k, property|prop|p, local — Fetches values from global or local variables and sets object properties.
+filter (copy) core: keyIn|key, filter|type, keyOut, local — Filters and processes text strings in variables using various filter types.
+flip core: faceUpText|faceUp|up|front, faceDownText|faceDown|down|back, list|seq|text, start|index — Toggles object properties between multiple states when clicked.
+follow core: target|t|to, follower|f|from, minDistance|min|mindist, maxDistance|max|maxdist, damping|damp|d|smooth, cursor|c, duration|dur, infinity|inf|infinite, velocity|vel — Makes an object follow a target object while maintaining a specified distance range.
+force physics: fx|forceX, fy|forceY, magnitude|mag, angle|direction, duration|dur, fade, local, target, followRotation, wave, frequency|freq, ease|easing — Applies continuous forces to physics bodies.
+format core: sourceKey|source|key|input, outputKey|output|result|target, compact, indentSize|indent, maxLineLength|maxLength|lineLength — Formats text or code strings for display or processing.
+gradient core: type|t, stops|colors|c, angle|a|rotation|rot, cx|centerX, cy|centerY, r|radius, r0|innerRadius, duration|dur, infinity|inf|infinite, velocity|vel, x1, x2, y1, y2 — Applies linear or radial color gradients to game objects.
+graph core: duration|dur, easing|e|ease, count, reverse|rev|osc, infinity|inf|infinite, path|edge, start|from|startNode, dest|to|destination|destNode, nodeEvent|onNode|node, nodeProto, edgeProto, bezier|curve|smooth, connectStart|connect, csv, delay|rd|after, deltaScale|dscale|ds, deltaScaleX|dscaleX|dsx, deltaScaleY|dscaleY|dsy, deltaScaleZ|dscaleZ|dsz, deltaX|dx, deltaY|dy, deltaZ|dz, jointEvent|joint, target|t|text, targetAlpha|alpha, targetAngle|angle|rot, targetColor|color|tint, targetFrame|frame, targetH|h|height, targetRotX|rotx|rx, targetRotY|roty|ry, targetRotZ|rotz|rz, targetScale|scale, targetScaleX|scaleX|sx, targetScaleY|scaleY|sy, targetScaleZ|scaleZ|sz, targetState|states, targetW|w|width, targetX|x, targetY|y, targetZ|z, velocity|vel — Animates objects through a graph structure using BFS pathfinding.
+gravity physics: angle|direction, inc, strength — Changes the gravity of the nearest physics world while it runs.
+hide core: target|t — Makes a target object invisible.
+hover core: target|t|text, trueFrame|true, falseFrame|false, downFrame|down, once, hoverState, downHover|press, blocker|toggle — Handles mouse hover interactions on sprite objects with visual feedback through frame changes.
+if core: testValue|test|q|text, trueValue|true|yes, falseValue|false|no, target|t, local, string|str — Simplified one-shot conditional test using an embedded operator string (e.g.
+impulse physics: vx|velocityX, vy|velocityY, magnitude|mag, angle|direction, local, target, source, fromX, fromY, radius, falloff — Applies instant velocity changes to physics bodies.
+insert core: target|t, position|pos|p — Inserts the current object above or below a target object in the display/render order.
+isolate audio: song|songId|id, component|comp|preset|type, min|minFrequency|low, max|maxFrequency|high, threshold|thresh|level, minTime|minInterval|cooldown, sensitivity|sens, filename|file|path, record|rec|recording — Performs real-time frequency-based component isolation during playback using FFT analysis.
+jigsaw game: src|source, cutType|type, columns|cols, rows, seed, prefix, segments|segs, amplitude|amp, snap, draggable|drag — Creates all Piece objects for a puzzle automatically from a source image, then coordinates cut decomposition for cut types that require global geometry (torn, voronoi).
+joint physics: targetA, targetB, type, anchorAX, anchorAY, anchorBX, anchorBY, limitAngle, minAngle, maxAngle, limitDistance, minDistance|min, maxDistance|distance|max|dist, visible, color — Creates rigid or constrained connections between bodies.
+jumble core: text|t|sentence|words, target|tgt|container|parent, proto|prototype|p|template, changed|change|onchange|update, correct|success|oncorrect|win — Creates a word jumble puzzle by splitting text into words, randomizing their order, and placing them in a container.
+key core: key|k|text|id, action|then|act, target|t — Listens for keyboard input and triggers actions when a specific key is pressed.
+keyboard core: speed|spd|velocity|vel, up|upKey, down|downKey, left|leftKey, right|rightKey — Listens for arrow key presses (or custom keys) and controls a MoveAnim on the same object.
+keyedit core: maxLength|max|limit|len, key|keyOut|var|k, submitEvent|submit, allChars|allCharacters|all, upperCase|upper|caps — Listens for alphabetic key presses and manages an editable string.
+ladder core: start|from|begin, end|to|finish, key|output|store|k, maxSteps|limit|max — Builds a word ladder from a start word to an end word using dictionary validation and breadth-first search, where each step changes exactly one letter.
+lerp (tween, fade) core: duration|dur, easing|e|ease, targetX|x, targetY|y, targetW|w|width, targetH|h|height, targetAngle|angle|rot, targetFrame|frame, targetAlpha|alpha, targetScale|scale, targetColor|color|tint, count, target|t|text, reverse|rev|osc, infinity|inf|infinite, delay|rd|after, deltaScale|dscale|ds, deltaScaleX|dscaleX|dsx, deltaScaleY|dscaleY|dsy, deltaScaleZ|dscaleZ|dsz, deltaX|dx, deltaY|dy, deltaZ|dz, destination|dest, targetRotX|rotx|rx, targetRotY|roty|ry, targetRotZ|rotz|rz, targetScaleX|scaleX|sx, targetScaleY|scaleY|sy, targetScaleZ|scaleZ|sz, targetState|states, targetZ|z, velocity|vel — Linearly interpolates (transitions) object properties from their current values to specified target values over time.
+line core: from|start, to|end, width|w|thickness, duration|dur, infinity|inf|infinite, velocity|vel — Transforms a rectangle into a visual line connecting two objects or points.
+lint core: includeWarnings|warnings, outputKey|output|result|target, showSuggestions|suggestions, sourceKey|source|key|input — Code validation and linting functionality.
+load core: path|file|src|text, clear, key|k, manifest, watch|reload — Loads content from a text file and processes it as a script.
+local core: key=value pairs, local — Sets local variables on objects instead of global variables.
+log core: log|t|text, error|err, warning|warn, delta|showDelta, clearDelta|clear — Outputs log messages, warnings, and errors to the browser console.
+look core: target|t|text, dampen|damp|d, duration|dur, infinity|inf|infinite, velocity|vel — Rotates an object to face a target object using smooth dampening.
+make (mk) core: script|t|text|proto, list|scripts, count|cnt, interval|int, infinity|inf|infinite — Parses a prototype definition to create a new object or objects over time.
+math core: equation|eq|text|e — Evaluates mathematical expressions and updates global variables.
+memory llm: text|txt, find, related, clear|clr, threshold, limit, subject, subjectType, target, targetType, relation|relationship, observation, depth, graph — Manages memory graphs and vector embeddings for AI knowledge storage.
+mesh core: peerId|peer, targetPeerId|target|to|connect, isHost|host|server, signalUrl|signal|ws|websocket, webRelay|web, channel|ch|room, mode, maxPeers|max|limit|connections, autoConnect|auto, discoveryEnabled|discovery|discover, autoFetch|fetch|autofetch, fetchUrl|fetchurl|apiurl, message|msg|send|data, broadcast, peers, syncObjectId|sync, syncProperties|props, syncOwner|owner, broadcastMessage|all, connectionMode|type, dropRelay|norelay, targetPeers|targets — Peer-to-peer communication between app instances using WebRTC, with single/multi/full-mesh connection modes, broadcast and multi-target messaging, and per-object state synchronization across peers.
+move core: velocityX|vx|dx, velocityY|vy|dy, thrust|velocity|vel|forward, duration|dur, infinity|inf|infinite, target|t|text — Moves an object based on x and y velocity.
+move3d core: velocityX|vx|dx, velocityY|vy|dy, velocityZ|vz|dz, target|t|text, duration|dur, infinity|inf|infinite, velocity|vel — Moves a 3D object based on independent x/y/z velocity.
+mult core: key|k, value|v — Multiplies global or local variables by a numeric value.
+navigate (nav) core: scene, page, auto|text, bg — Navigates to another scene script or page by setting canvas.scene and/or canvas.page, then completes instantly.
+particle core: pool|poolId, count|cnt, interval|int, emit|emitCount, script|props|properties, infinity|inf|infinite, parent|useParent — Uses an object pool to emit particles/objects into the scene at specified intervals.
+path core: duration|dur, easing|e|ease, count, reverse|rev|osc, infinity|inf|infinite, path|points|route, bezier|curve|smooth, csv, connectStart|connect, delay|rd|after, deltaScale|dscale|ds, deltaScaleX|dscaleX|dsx, deltaScaleY|dscaleY|dsy, deltaScaleZ|dscaleZ|dsz, deltaX|dx, deltaY|dy, deltaZ|dz, destination|dest, jointEvent|joint, target|t|text, targetAlpha|alpha, targetAngle|angle|rot, targetColor|color|tint, targetFrame|frame, targetH|h|height, targetRotX|rotx|rx, targetRotY|roty|ry, targetRotZ|rotz|rz, targetScale|scale, targetScaleX|scaleX|sx, targetScaleY|scaleY|sy, targetScaleZ|scaleZ|sz, targetState|states, targetW|w|width, targetX|x, targetY|y, targetZ|z, velocity|vel — Animates objects along predefined paths using linear or bezier curve interpolation.
+physics physics: gravity|g, gravityAngle|gAngle, substeps, debug|showDebug, paused, pauseOn, resumeOn — Creates a physics world with gravity, substeps, and debug visualization.
+picker core: event|evt, emit, accept|type|filter, variable|var|key — Opens a native file picker dialog when a specified global event is emitted.
+pixel core: target|t|text|color, csv|c, poly|p, skip|skipPoints, startAngle|start|angle, reverse|rev|reverseRows — Scans images for pixels matching a specific color and extracts coordinate data, or traces the outline of an image to create polygon point data.
+pixelate core: pixelSize|size|pixel, protoId|proto|prototype|p, interval|int, destroy|des, pool|poolId, samplingRate|sampling|rate|skip, spacing|space|gap — Creates pixelation effects by converting images into individual pixel block objects.
+pool core: script|text|proto, size|sz|count, id, perFrame|limit|per — Creates a reusable pool of game objects for efficient particle effects and object recycling.
+preload core: images|t|text, csv|tsv — Preloads assets and resources for later use, improving performance by loading resources in advance before they are needed.
+prompt (llm) llm: prompt|p|text, response|res, model, clearMessages|clear|clearMsgs, providerType|provider|llm, port, fallback, word, image|img, local, testConnection|test — Executes LLM prompts and handles responses.
+rag llm: prompt|p|text — Performs Retrieval Augmented Generation by finding relevant memories and using them to enhance LLM prompts.
+range core: key|var|k, range|r, default|def, target|t, local, repeat|rep|inf|infinity|infinite — Monitors a numerical variable and switches to different states or prototypes based on which numeric range the value falls into.
+remove core: csvKey|csv, tsvKey|tsv, rowKey|key, rowIndex|index|row — Removes rows from CSV/TSV data by matching a key value or row index.
+report core: target|t|text, heading|head|intro, key|keyOut|k — Generates a text report of an object's state (or all objects, if no target is given) and either logs it or stores it in a global variable.
+rotate core: velocity|vel, duration|dur, infinity|inf|infinite, target|t|text — Rotates an object based on rotation velocity.
+rotate3d core: velocityX|velx, velocityY|vely, velocityZ|velz, velocity|vel, target|t|text, duration|dur, infinity|inf|infinite — Rotates a 3D object with an independent angular velocity (degrees per second) per axis, instead of the single scalar rotate uses in 2D.
+sandbox game: event|evt — Automatically listens for both a click and a drop on its own PolygonObject, and makes it draggable.
+save core: text|t, key|k, path|p, pathKey — Saves text to a file via the save server.
+screenshot core: target|id|obj, format|type|fmt, quality|q, key|k, download|downloadEvent|evt — Captures a screenshot of an EmptyObject's bounds and stores it as a data URL in a global variable.
+scroll core: offsetx|offx, offsety|offy, target|t|text — Scrolling controls for managing viewport and camera movement.
+search core: match|keyword|search|find|m, menu|prototype|proto|id, limit|max|count|l, dataPath|path|dir|directory, filter|startsWith, prefix|anim, replace|remove, replace2|remove2 — Searches for script files in public/scripts/ matching a keyword and displays results as a clickable menu.
+select core: onScript|on|selected|active, offScript|off|unselected|inactive, group — Toggles between selected/unselected states with custom animation scripts.
+separate core: mode|m, protoId|proto|prototype|p, spacing|space|gap, interval|int, maxLength|max|maxLen — Separates a TextObject's content into individual character, word, or phrase objects using a prototype definition.
+set core: key=value pairs, local — Sets one or more global variables when the anim becomes active.
+show core: target|t — Makes a target object visible.
+song audio: volume|vol, loop — Coordinates synchronized playback of multiple stem() tracks (e.g.
+spectrum audio: song|songId|id, threshold|thresh|level, minTime|minInterval|cooldown, sensitivity|sens — Performs real-time frequency spectrum analysis during playback using FFT.
+spline (bezier, curve) core: type|t|curve, points|p|controls|pts, mode|m, strokeColor|color|c|stroke, strokeWidth|width|w|thickness, arrowEnd|endArrow|arrow, arrowStart|startArrow, arrowSize|arrowWidth, target|follow, tension|t, duration|dur, infinity|inf|infinite, lineCap|cap, lineJoin|join, offset|pos|position, progress|prog|draw, velocity|vel — Draws smooth Bezier curves and splines on Canvas objects.
+spring physics: targetA, targetB, anchorX, anchorY, anchorAX, anchorAY, anchorBX, anchorBY, stiffness, damping, restLength|len|length, visible, color, thickness — Creates elastic connections between two bodies or a body and a fixed point using distance joints with frequency/damping.
+stacked core: event|evt, boundsWidth|bw, boundsHeight|bh, boundsx|offx|bx, boundsy|offy|by — Automatically listens for a drop on its own object.
+stem audio: file|src|path, event|evt|e, volume|vol, loop, mute|muteKey, start|startTime, stop|stopTime, song|songId — Loads and plays a single audio track, coordinating with detection anims (tempo, isolate, changes, amplitude) attached to the same object.
+swap core: dur|duration — Enables swapping positions of two objects in a grid when both are selected.
+switch core: key|var|k, case, default|def, target|t, local, repeat|rep|inf|infinity|infinite — Monitors a variable and switches to different states or prototypes based on the variable's value.
+tempo audio: song|songId|id, sensitivity|sens — Analyzes audio and pre-computes tempo-locked downbeat events using onset analysis, adjusting the grid for tempo changes.
+test llm: falseValue|false|no, local, string|str, target|t, testValue|test|q|text, trueValue|true|yes — AI-powered testing functionality that uses language models to generate, validate, or analyze test cases and results.
+textfx core: effect|fx|type, speed|spd, amplitude|amp|height, frequency|freq, protoId|proto|prototype|p, interval|int|delay, scaleMin|smin|minscale, scaleMax|smax|maxscale, duration|dur, infinity|inf|infinite, velocity|vel — Applies animated text effects to TextObjects.
+timeline core: timeline|t|text, useDeltas|delta|deltas|rel, duration|dur, infinity|inf|infinite — Executes a sequence of timed actions including prototype creation, event emission, and variable setting based on a comma-separated timeline string.
+timer core: interval|i|int|period, event|evt|e|name, once — Emits a global event at specified time intervals using high-precision timing.
+top core: target|t|text — Moves an object to the top layer in the z-order, ensuring it appears above all other objects.
+transform core: handleSize|size|hsize, handleColor|color|hcolor — Automatically listens for a click on its own object.
+update core: target|t, key=value pairs — Sets one or more object properties instantly.
+validate llm: keyIn|key, validation|type, errorMsg|error, schemaKey|schema, requiredCsv|required, successAction|success, model, resultEvent|result, into — AI validation using language models to check data, code, or content against specified criteria.
+visualizer audio: file|src|path, event|evt|e, volume|vol, loop, mute|muteKey, color|col|c, lineWidth|width|w, vertical|vert, instant|all — Paints a real-time audio waveform visualization onto its parent CanvasObject, either incrementally as audio plays or all at once in instant mode.
+waypoint util: save, load, back, home, error, clear — Bookmarks and returns to places.
+
+## objects (27)
+? (find) special: - — References an existing object in the scene by its ID.
+$ (proto, prototype) special: - — Creates a copy of a prototype previously defined with the Define command.
+box3d shape: z, rotx|rx, roty|ry, rotz|rz, rotation|rot|angle, scalez|sz, depth|d, width|w, height|h — A rectangular box rendered in 3D via the Three.js-based canvas mode.
+camera container: - — The Camera container defines the viewport.
+camera3d container: z, rotx|rx, roty|ry, rotz|rz, rotation|rot|angle, scalez|sz — Declares the active 3D camera for a scene.
+canvas container: color|c — Creates an offscreen canvas.
+circle shape: color, radius|r, strokeDash|dash — Creates a circle shape with configurable properties.
+container (cont, empty, _) container: bgColor|bg|fill, bgPadding|bgpad, bgBorderRadius|bgradius|bgrad, bgImage|bgImg|bgSrc, keep|keepEmpty, lockSize|lock, padding|pad, region — Creates an empty container object that can hold and manage multiple child objects.
+define (def) command: - — Defines variables and prototypes for use later in the script.
+edit container: mode — An edit-mode container used for building drag-and-drop workspaces and palettes.
+ellipse (ell, oval) shape: color, strokeDash|dash — Creates an elliptical shape with configurable properties.
+empty3d (_3d, container3d, cont3d) container: z, rotx|rx, roty|ry, rotz|rz, rotation|rot|angle, scalez|sz, keep|keepEmpty — A containment-only 3D node with no geometry of its own - the 3D counterpart to Container/Empty.
+factory container: protos|list — A prototype factory container.
+grid world: columns|cols, rows, frameIds|ids, frame|index|idx, src|source — An infinite tiling background drawn from a sprite sheet.
+image (img) image: src|source, fit — Creates an image object that displays images loaded from a specified source.
+piece game: src|source, cutType|type, pieceIndex|idx, pieceCount|count, columns|cols, rows, seed, targetX|tx, targetY|ty, snapRadius|snap, sourceX|spx, sourceY|spy — Creates a single puzzle piece: a polygon clipped from a source image.
+pile game: facing, type, offsetX|offx, offsetY|offy, single, numCards|cards — A stacking container for card games.
+plane3d shape: z, rotx|rx, roty|ry, rotz|rz, rotation|rot|angle, scalez|sz, width|w, height|h — A flat, double-sided rectangular plane rendered in 3D via the Three.js-based canvas mode.
+polygon (poly) shape: color, sides, polyRadius|pradius|prad, path|points|pts, strokeDash|dash — Creates either a regular polygon with a specified number of sides, or an irregular polygon from a list of points.
+proto command: script|text, count — Executes an ESG script as a side effect - either literal inline script text, or the id/key of a prototype defined earlier with Define - without becoming a visible display object itself.
+rectangle (rect) shape: color, bgBorderRadius|bgradius|bgrad, strokeDash|dash — Creates a rectangular shape with configurable properties.
+sphere3d shape: z, rotx|rx, roty|ry, rotz|rz, rotation|rot|angle, scalez|sz, radius|r — A sphere rendered in 3D via the Three.js-based canvas mode.
+sprite (spr) image: src, frame|index|idx, columns|cols, rows — Creates a sprite object that can display frames from a sprite sheet or animated sequence.
+square shape: color, size|s, strokeDash|dash — Creates a square shape with configurable properties.
+state (stt) command: - — Declares a named state inside a parent object's state machine.
+text (txt) text: color, text|txt|msg|content, size|sz, font, align, baseline|base, bgColor|bg, bgPadding|bgpad, bgBorderRadius|bgradius|bgrad, bgImage|bgImg|bgSrc, bgStroke|bgs|bstroke, bgStrokeWidth|bgsw|bstrokew, lineHeight|lh, lineLimit|limit, caps|upper, wrap, maxWidth|mw|maxw, keepSize|fixed, shadowColor|shadow, shadowX|shadX, shadowY|shadY, textY|ty — Creates a text object with customizable content, appearance, and background options.
+text3d (txt3d) shape: z, rotx|rx, roty|ry, rotz|rz, rotation|rot|angle, scalez|sz, text|txt|msg|content, font, size|sz — 3D counterpart to Text: renders text to an offscreen canvas and maps it onto a plane as a billboard-style mesh in the Three.js-based canvas mode.

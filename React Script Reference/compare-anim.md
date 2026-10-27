@@ -41,6 +41,7 @@ The compare anim's completion behavior follows these rules:
 
 - `=` or `==` - Equals
 - `!=` - Not equals
+- `contains` - `key1` contains `key2`, ignoring case. With `literal`, `key2` may list alternatives separated by `|` (quote the list: `match='noise|shadow'`), and any one found is a match. Example: `compare(key=prompt operator=contains literal match='noise|shadow' true=investigate)`. See `lesson-compare-contains.txt`.
 
 **Numeric comparisons:**
 
@@ -55,8 +56,8 @@ The compare anim's completion behavior follows these rules:
 
 | Property | Aliases | Type | Description |
 |----------|---------|------|-------------|
-| `trueValue` | `true`, `yes` | string | Action when comparison is true |
-| `falseValue` | `false`, `no` | string | Action when comparison is false |
+| `trueValue` | `true`, `yes`, `then` | string | Action when comparison is true |
+| `falseValue` | `false`, `no`, `else` | string | Action when comparison is false |
 | `target` | `t` | string | ID of target object (default: self) |
 
 ### Behavior Properties
@@ -86,8 +87,8 @@ Create an object from a prototype definition:
 
 ```script
 compare(key1=score ">=" key2=100
-  true="Text('You win!' color=green)"
-  false="Text('Keep trying')"
+  then="Text('You win!' color=green)"
+  else="Text('Keep trying')"
 )
 ```
 
@@ -276,6 +277,8 @@ Stays alive until condition is true, then creates prototype and completes.
 - **Global variables**: Accessible across all objects via `globalVariables` registry
 - **Local variables**: Stored on individual objects, accessed with `local` flag
 
+See [vars.md](./vars.md) for the full local-variable reference (how to set them, read them with `%`, and which other anims support the `local` flag).
+
 ```script
 // Global comparison
 compare(key1=score ">" key2=highScore)
@@ -299,6 +302,16 @@ compare(key1=status literal key2=active)
 compare(key1=name key2=playerName)
 ```
 
+### Templates in `key1` / `key2`
+
+Plain `<<key>>` is filled in from the global var when the script is parsed. `<<%key>>` and `<<%self>>` are filled in each time the test runs, from the object running the compare (for an anim inside a State, the State's owner), so each prototype copy compares against its own values. With `target=`, the vars are still read from the target, but `<<%...>>` comes from the object running the compare. See [Local vars in templates](./vars.md#local-vars-in-templates).
+
+```script
+// each copy stores its own id in r, then checks it
+set(r=<<%self>> local)
+compare(key1=r key2=<<%self>> lit local then=hit else=miss)
+```
+
 ## Notes
 
 - Default operator is `=` (equality)
@@ -314,6 +327,7 @@ compare(key1=name key2=playerName)
 ## See Also
 
 - [if anim](./anims.md#if--compare) - Similar conditional anim with wait property
+- [Local Variables (vars)](./vars.md) - Setting, reading, and scoping object-local variables
 - [State Machines](./state-machines.md) - Using compare for state transitions
 - [Prototypes](./prototypes.md) - Creating objects from compare results
 - [@ Notation](./prototypes.md#-notation) - Adding anims to target objects

@@ -2,6 +2,8 @@
 
 Drop these into the sandbox for fun scripting effects.
 
+**Looking for a design reference, not a fun effect?** `../public/scripts/sample-anim-basics.txt` is the canonical demonstration for [anim-capability-ladder.md](./anim-capability-ladder.md) Tier 0/1 — reactive var binding, event-triggered spawn, in-object `block` sequencing, and click-driven spawn, all with bare `anim()` parameters and no `State`/loop/file-chain.
+
 ## Spinning Letter
 
 Add this one more than once for a fun effect.

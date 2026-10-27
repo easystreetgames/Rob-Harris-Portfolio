@@ -2,7 +2,7 @@
 
 The **reset** property resets an anim's state after it has completed.  This causes various effects, depending on the anim. Every anim inherits the **reset** property from the basic anim.
 
-In most of the examples, the **wait** property is used to add a delay between the anim repetitions.
+The result is an infinitely repeating anim.  In most of the examples, the **wait** property is used to add a delay between the anim repetitions.
 
 ## Basic Anim
 
@@ -59,13 +59,65 @@ Square(
 The **lerp** anim can perform a more complex timing by repeating it cycle as specified, then pausing before repeating the cycle again.
 
 ```script
-// --- lerp anim ---
+//  baseline example that does NOT use reset
+Oval(color=green x=-150
+  // do hopping motion with .5 sec pause at top and bottom
+  lerp(
+    y=-150 h=40 dur=2000 ease=out 
+    after=500 osc inf
+  )
+)
+
+//  using reset
+Oval(color=purple x=-50
+  // wait 1 sec, do hopping motion, pause 1 sec, then repeat
+  lerp(
+    wait=1000 
+    y=-150 h=40 dur=2000 ease=out 
+    count=2 osc reset
+  )
+)
+
+//  using reset and repeat delay
+Oval(color=red x=50
+  // do hopping motion with .5 sec pause at the top
+  lerp(
+    y=-150 h=40 dur=2000 ease=out 
+    count=2 after=500 osc reset
+  )
+)
+
+Oval(color=yellow x=150
+  // wait 1 sec, do hopping motion with .5 sec pause at top, 1 sec pause at bottom, then repeat
+  lerp(
+    wait=1000
+    y=-150 h=40 dur=2000 ease=out 
+    count=2 after=500 osc reset
+  )
+)
+```
+
+```script
+// --- repeating lerp anim with initial wait ---
 
 Oval(color=green
-  // perform a hopping motion
+  // wait 2 seconds, then perform a hopping motion
   lerp(wait=2000 y=-150 h=40 dur=500 count=2 ease=out osc reset)
 )
 ```
+
+```script
+// --- repeating lerp anim with initial wait and repeat delay ---
+
+Oval(color=green
+  // wait 2 seconds, then perform a hopping motion, pausing at the peak
+  lerp(
+    wait=2000 y=-150 h=40 dur=1000 ease=out 
+    count=2 after=500 osc reset
+  )
+)
+```
+
 
 ## Destroy Anim
 
