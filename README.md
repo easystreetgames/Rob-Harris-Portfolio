@@ -8,7 +8,7 @@ Game developer and engineering leader for 30+ years, from 8-bit consoles to AI a
 
 * **[Road Trip Solitaire](https://www.yahoo.com/games/play/solitaire)** on Yahoo Games: Technical Lead and Programmer. Klondike with a metagame layer, plus a winnable-deal system that simulates 50 seeded deals per hand and deals a winnable one instantly.
 * **Blackjack Breaker** on Yahoo Games: Tech Lead, supporting the Game Designer and Art Lead with Claude Code.
-* **ESG**: my declarative animation and scripting engine (Java → ActionScript → Unity → React/TypeScript), now with physics, multi-LLM support, and in-browser Debug Tools. A test harness and learning curriculum let AI write ESG scripts that are checked against known results. See the [engine reference](esg-reference/README.md), [sample scripts](sample-scripts), [demo menu](http://worldflyingclub.com/esg/2025/), and [more demos](https://easystreetgames.com/).
+* **ESG**: my declarative animation and scripting engine (Java → ActionScript → Unity → React/TypeScript), now with physics, multi-LLM support, and in-browser Debug Tools. A test harness and learning curriculum let AI write ESG scripts that are checked against known results. See the [engine reference](esg-reference/README.md), [sample scripts](sample-scripts), and [demos](https://easystreetgames.com/).
 * **Stratum**: a rapid-prototyping framework with a layered rules hierarchy. Designers with no coding background push game variations through AI-checked quality gates to reviewers on their own.
 * **Beat Survivor migration** for a new startup: Claude broke the design doc into Linear issues, AI agents worked them, and all six PRs passed their first test in one morning. It had been planned for a month later.
 

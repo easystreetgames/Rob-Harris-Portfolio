@@ -27,9 +27,5 @@ _(make(script=logo count=999 interval=14000))
 
 _(make(wait=7000 script=logo2 count=999 interval=14000))
 
-Text(id=demo text='View Banner Demo' bg=#222 color=#fff y=200
-    browse(in=click.demo target='banner' url='http://worldflyingclub.com/react/banner/index.html' features='width=400,height=100,menubar=no,toolbar=no,location=no')
-)
-
 // navigation buttons
 _(load(path='sharedControls.txt' destroy))
